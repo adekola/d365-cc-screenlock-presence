@@ -9,7 +9,58 @@
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Auto-Setting Presence on PC Lock in Dynamics 365 Contact Center — Adekola Adebayo</title>
+<title>Stopping Calls from Ringing Locked Desks in Dynamics 365 Contact Center — Adekola Adebayo</title>
+<meta name="description" content="How to auto-set Dynamics 365 Contact Center representative presence to Away when a PC is locked (Win+L) and restore it on unlock—purely in Microsoft Edge with zero desktop agents." />
+<meta name="author" content="Adekola Adebayo" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://adekola.github.io/d365-cc-screenlock-presence/" />
+<link rel="shortcut icon" href="https://adekola.github.io/public/favicon.ico" />
+
+<!-- Open Graph / LinkedIn -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Adekola Adebayo · Field Notes on Agentic CX in the Enterprise" />
+<meta property="og:title" content="Stopping Calls from Ringing Locked Desks in Dynamics 365 Contact Center" />
+<meta property="og:description" content="Detecting PC screen lock (Win+L) in Microsoft Edge to auto-pause Contact Center routing and restore presence on return—eliminating 20–30s dead ring cycles with zero desktop installers." />
+<meta property="og:url" content="https://adekola.github.io/d365-cc-screenlock-presence/" />
+<meta property="og:image" content="https://adekola.github.io/d365-cc-screenlock-presence/og-preview.png" />
+<meta property="article:published_time" content="2026-12-07T08:00:00Z" />
+<meta property="article:author" content="https://adekola.github.io/" />
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Stopping Calls from Ringing Locked Desks in Dynamics 365 Contact Center" />
+<meta name="twitter:description" content="Auto-setting Contact Center presence to Away on Win+L and back to Available on unlock—purely in Edge with zero desktop agents." />
+<meta name="twitter:image" content="https://adekola.github.io/d365-cc-screenlock-presence/og-preview.png" />
+
+<!-- Structured Data (TechArticle + SoftwareSourceCode) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Stopping Calls from Ringing Locked Desks in Dynamics 365 Contact Center",
+  "description": "How to automatically transition Dynamics 365 Contact Center representative presence to Away on OS screen lock (Win+L) and restore prior status on unlock using Chromium IdleDetector and public CCaaS/CIF SDKs.",
+  "image": "https://adekola.github.io/d365-cc-screenlock-presence/og-preview.png",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Adekola Adebayo",
+    "url": "https://adekola.github.io/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://adekola.github.io/d365-cc-screenlock-presence/"
+  },
+  "about": [
+    "Dynamics 365 Contact Center",
+    "Copilot Service workspace",
+    "Omnichannel Presence",
+    "Power Apps Component Framework",
+    "Microsoft Edge IdleDetector"
+  ],
+  "codeRepository": "https://github.com/adekola/d365-cc-screenlock-presence"
+}
+</script>
 <style>
 :root {
   color-scheme: light;
