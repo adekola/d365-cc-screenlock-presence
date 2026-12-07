@@ -3,10 +3,8 @@
 <head>
 <script>
   (() => {
-    const param = new URLSearchParams(window.location.search).get("scoutTheme");
-    const theme =
-      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
+    const param = new URLSearchParams(window.location.search).get("theme");
+    document.documentElement.setAttribute("data-theme", param === "dark" ? "dark" : "light");
   })();
 </script>
 <meta charset="UTF-8" />
@@ -15,55 +13,55 @@
 <style>
 :root {
   color-scheme: light;
-  --cp-bg: #f7f4ef;
-  --cp-bg-elevated: #fcfbf8;
+  --cp-bg: #f8f7f4;
+  --cp-bg-elevated: #f2f0ec;
   --cp-surface: #ffffff;
-  --cp-surface-soft: #f5f5f5;
-  --cp-border: #dedede;
-  --cp-border-strong: #919191;
-  --cp-text: #242424;
-  --cp-text-muted: #5c5c5c;
-  --cp-text-soft: #6f6f6f;
-  --cp-accent: #b11f4b;
-  --cp-accent-hover: #9a1a41;
-  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-surface-soft: #f3f1fa;
+  --cp-border: #e4e1dc;
+  --cp-border-strong: #b8b2c8;
+  --cp-text: #1c1926;
+  --cp-text-muted: #575266;
+  --cp-text-soft: #6e687f;
+  --cp-accent: #5b3fd6;
+  --cp-accent-hover: #4a30b8;
+  --cp-accent-soft: rgba(91, 63, 214, 0.08);
   --cp-accent-fg: #ffffff;
-  --cp-success: #16a34a;
+  --cp-success: #15803d;
   --cp-danger: #dc2626;
-  --cp-warning: #f59e0b;
-  --cp-link: #0078d4;
-  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
-  --cp-overlay: rgba(255, 255, 255, 0.8);
-  --cp-panel: rgba(255, 255, 255, 0.86);
-  --cp-panel-strong: rgba(255, 255, 255, 0.96);
-  --cp-sheen: rgba(255, 255, 255, 0.55);
-  --cp-highlight: rgba(177, 31, 75, 0.12);
+  --cp-warning: #d97706;
+  --cp-link: #5b3fd6;
+  --cp-shadow: 0 18px 48px rgba(28, 25, 38, 0.08);
+  --cp-overlay: rgba(255, 255, 255, 0.85);
+  --cp-panel: rgba(255, 255, 255, 0.9);
+  --cp-panel-strong: rgba(255, 255, 255, 0.97);
+  --cp-sheen: rgba(255, 255, 255, 0.6);
+  --cp-highlight: rgba(91, 63, 214, 0.12);
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --cp-bg: #3d3b3a;
-  --cp-bg-elevated: #343231;
-  --cp-surface: #292929;
-  --cp-surface-soft: #2e2e2e;
-  --cp-border: #474747;
-  --cp-border-strong: #5f5f5f;
-  --cp-text: #dedede;
-  --cp-text-muted: #919191;
-  --cp-text-soft: #b0b0b0;
-  --cp-accent: #fd8ea1;
-  --cp-accent-hover: #fb7b91;
-  --cp-accent-soft: rgba(253, 142, 161, 0.14);
-  --cp-accent-fg: #1a1a1a;
+  --cp-bg: #171520;
+  --cp-bg-elevated: #1f1c2b;
+  --cp-surface: #252233;
+  --cp-surface-soft: #2e2a40;
+  --cp-border: #3a3550;
+  --cp-border-strong: #564f75;
+  --cp-text: #f2f0f7;
+  --cp-text-muted: #aba5bd;
+  --cp-text-soft: #c4bed6;
+  --cp-accent: #a78bfa;
+  --cp-accent-hover: #906bf8;
+  --cp-accent-soft: rgba(167, 139, 250, 0.14);
+  --cp-accent-fg: #171520;
   --cp-success: #4ade80;
   --cp-danger: #f87171;
   --cp-warning: #fbbf24;
-  --cp-link: #4da6ff;
-  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
-  --cp-overlay: rgba(41, 41, 41, 0.88);
-  --cp-panel: rgba(41, 41, 41, 0.72);
-  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-link: #b9a2fc;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+  --cp-overlay: rgba(23, 21, 32, 0.88);
+  --cp-panel: rgba(37, 34, 51, 0.8);
+  --cp-panel-strong: rgba(37, 34, 51, 0.96);
   --cp-sheen: rgba(255, 255, 255, 0.04);
-  --cp-highlight: rgba(253, 142, 161, 0.12);
+  --cp-highlight: rgba(167, 139, 250, 0.14);
 }
 
 *, *::before, *::after {
@@ -1897,7 +1895,7 @@ HKLM\SOFTWARE\Policies\Microsoft\Edge\SleepingTabsBlockedForUrls
       <button id="Contoso-hud-close" style="background:none;border:none;color:#aaa;cursor:pointer;font-size:14px">✕</button>
     </div>
     <div id="Contoso-hud-status" style="color:#ccc;margin-bottom:8px">Target Away: <b>\${targetAway?.text}</b></div>
-    <button id="Contoso-hud-arm" style="width:100%;padding:7px 10px;border-radius:8px;border:none;background:#b11f4b;color:#fff;font-weight:600;cursor:pointer">Arm Win+L IdleDetector</button>
+    <button id="Contoso-hud-arm" style="width:100%;padding:7px 10px;border-radius:8px;border:none;background:#5b3fd6;color:#fff;font-weight:600;cursor:pointer">Arm Win+L IdleDetector</button>
     <div id="Contoso-hud-log" style="margin-top:8px;max-height:110px;overflow-y:auto;font:11px Consolas,monospace;color:#b8b8b8"></div>
   \`;
   document.body.appendChild(hud);
