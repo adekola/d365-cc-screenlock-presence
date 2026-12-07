@@ -13,7 +13,7 @@
 > **Do NOT import this solution directly into a Production environment.**
 > Always import the **Unmanaged Solution (`ScreenLockPresenceGuard_1_0_0_0_unmanaged.zip`) into an isolated DEV / Sandbox environment first**. Inspect the source code, validate all routing, voice, break, browser-policy, and VDI scenarios end-to-end in DEV and UAT, and promote to higher environments **only through your organization's standard ALM pipeline** after full sign-off.
 
-![Architecture and Guarded State Machine](./assets/architecture.svg)
+![Before and After in Copilot Service workspace](./assets/before-after-overview.svg)
 
 ---
 
@@ -37,6 +37,8 @@ Paired with Microsoft's publicly documented **`Microsoft.CCaaS.StandaloneSDK.pre
 ## Six Built-In Contact Center Safety Guardrails
 
 Naive "set Away on lock, set Available on unlock" scripts break real contact center operations. This solution enforces six deterministic guardrails:
+
+![Technical Architecture](./assets/architecture.svg)
 
 | # | Guardrail | Operational Problem Prevented |
 |---|---|---|
