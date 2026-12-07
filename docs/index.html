@@ -11,7 +11,7 @@
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>D365 Contact Center — Screen-Lock Presence Guard (PoC)</title>
+<title>Auto-Setting Presence on PC Lock in Dynamics 365 Contact Center — Adekola Adebayo</title>
 <style>
 :root {
   color-scheme: light;
@@ -587,26 +587,273 @@ pre.code-block {
   width: 16px;
   height: 16px;
 }
+
+/* Editorial Blog Article Styles */
+.nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--cp-border);
+}
+
+.nav-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--cp-text-muted);
+}
+
+.nav-author strong {
+  color: var(--cp-text);
+}
+
+.article-wrap {
+  max-width: 820px;
+  margin: 0 auto 40px;
+}
+
+.article-kicker {
+  display: inline-block;
+  font-family: Consolas, "Courier New", Courier, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cp-accent);
+  background: var(--cp-accent-soft);
+  padding: 4px 10px;
+  border-radius: 0.625rem;
+  margin-bottom: 14px;
+}
+
+.article-title {
+  margin: 0 0 14px;
+  font-size: 34px;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cp-text);
+}
+
+@media (max-width: 640px) {
+  .article-title {
+    font-size: 26px;
+  }
+}
+
+.article-meta {
+  font-size: 13px;
+  color: var(--cp-text-muted);
+  margin-bottom: 24px;
+}
+
+.lead-quote {
+  margin: 0 0 24px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--cp-accent);
+  background: var(--cp-surface);
+  border-radius: 0 16px 16px 0;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--cp-text);
+}
+
+.lead-quote p {
+  margin: 0 0 12px;
+}
+
+.lead-quote p:last-child {
+  margin-bottom: 0;
+}
+
+.hero-figure {
+  max-width: 1080px;
+  margin: 0 auto 36px;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.hero-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.hero-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--cp-text-muted);
+}
+
+.prose {
+  max-width: 820px;
+  margin: 0 auto 36px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--cp-text);
+}
+
+.prose h2 {
+  margin: 28px 0 10px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.prose p {
+  margin: 0 0 16px;
+}
+
+.prose ul {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+.prose li {
+  margin-bottom: 8px;
+}
+
+.cta-strip {
+  max-width: 820px;
+  margin: 0 auto 44px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sandbox-divider {
+  border-top: 1px solid var(--cp-border);
+  padding-top: 28px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-note {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cp-border);
+  font-size: 12.5px;
+  color: var(--cp-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-note a {
+  color: var(--cp-link);
+  text-decoration: none;
+}
+
+.footer-note a:hover {
+  text-decoration: underline;
+}
 </style>
 </head>
 <body>
 <div class="shell">
-  <header class="topbar">
-    <div class="brand-group">
-      <h1>D365 Contact Center — Screen-Lock Presence Guard (PoC)</h1>
-      <p class="brand-subtitle">Chromium <code class="mono">IdleDetector</code> (<code class="mono">screenState</code>) + Public <code class="mono">CCaaS.StandaloneSDK.presence</code> / <code class="mono">CIFramework</code> with active-call &amp; manual-override guardrails</p>
+  <!-- TOP NAVIGATION -->
+  <nav class="nav-bar" aria-label="Article Header">
+    <div class="nav-author">
+      <strong>Adekola Adebayo</strong>
+      <span>·</span>
+      <span>Field Notes on Dynamics 365 Contact Center</span>
     </div>
     <div class="header-actions">
-      <span id="adapterBadge" class="badge badge-accent"><span class="badge-dot"></span><span id="adapterBadgeText">Adapter: Local Pulse Simulator</span></span>
-      <span id="detectorBadge" class="badge badge-warning"><span class="badge-dot"></span><span id="detectorBadgeText">IdleDetector: Disarmed</span></span>
+      <a class="btn btn-sm" href="#live-sandbox" style="text-decoration: none;">Try Live Win+L Demo</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/adekola/d365-cc-screenlock-presence" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">View GitHub Repo &amp; Solution</a>
       <button id="themeToggleBtn" class="btn btn-sm" type="button">Toggle Theme</button>
     </div>
-  </header>
+  </nav>
 
-  <nav class="tabs" aria-label="PoC Modes">
-    <button class="tab-btn active" data-tab="panel-testbench" type="button">1. Live Win+L Testbench &amp; State Machine</button>
-    <button class="tab-btn" data-tab="panel-injector" type="button">2. Zero-Deploy D365 Org Console Injector</button>
-    <button class="tab-btn" data-tab="panel-webresource" type="button">3. Dataverse Web Resource &amp; Edge GPO Pack</button>
+  <!-- EDITORIAL BLOG POST -->
+  <article>
+    <div class="article-wrap">
+      <span class="article-kicker">Dynamics 365 Contact Center · Copilot Service Workspace</span>
+      <h1 class="article-title">Stopping Calls from Ringing Locked Desks in Dynamics 365 Contact Center</h1>
+      <div class="article-meta">By Adekola Adebayo · December 2026 · 3 min read + Interactive Browser Testbench</div>
+
+      <div class="lead-quote">
+        <p>You know how Service Reps lock their computers and leave their desks without switching their status to away, but then they still get calls routed to them despite being away and showing as <strong>Available</strong> in Contact Center?</p>
+        <p>This solution addresses that gap by detecting when they lock their PCs, automatically setting them to <strong>Away</strong>, and setting them back to <strong>Available</strong> once they return.</p>
+        <p>That way, Unified Routing doesn't burn 20 to 30 seconds ringing a locked workstation before Missed Notifications kick in.</p>
+      </div>
+    </div>
+
+    <!-- BEFORE & AFTER VISUAL -->
+    <figure class="hero-figure">
+      <img src="./before-after-overview.svg" alt="Before and After comparison in Copilot Service workspace when an agent presses Win+L" />
+      <figcaption class="hero-caption">Before vs. After in Copilot Service workspace when a service representative steps away and presses <code class="mono">Win+L</code>.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>Why Out-of-the-Box Features Miss This Moment</h2>
+      <p>Security policies train every service representative to press <code class="mono">Win+L</code> the second they stand up. Almost nobody has the same muscle memory for clicking their presence badge in Copilot Service workspace first. Three common assumptions usually come up when teams try to close that gap:</p>
+      <ul>
+        <li><strong>Missed Notifications react after the damage is done:</strong> The customer has already waited through a 20 to 30 second ring cycle, missed-offer metrics take a hit, and the rep stays stuck in <em>Inactive</em> when they sit back down until they notice and reset it manually.</li>
+        <li><strong>Teams Presence Sync ignores Away:</strong> First-party Teams presence synchronization intentionally triggers only when a rep enters a Teams call or meeting, not when Windows locks.</li>
+        <li><strong>No local desktop agent is actually needed:</strong> Modern Microsoft Edge (<code class="mono">&gt;= 145</code>) exposes the W3C <code class="mono">IdleDetector</code> API directly in the browser and lets IT pre-authorize it silently via Group Policy or Intune.</li>
+      </ul>
+
+      <h2>Making It Safe for Real Contact Center Shifts</h2>
+      <p>Naively flipping presence on every lock and unlock breaks real contact center workflows, so this accelerator wraps the browser signal in practical operational guardrails:</p>
+      <ul>
+        <li><strong>Active calls stay untouched:</strong> Reps often lock their screens during a long call or wrap-up. If an active voice call is open, presence is left alone.</li>
+        <li><strong>Lunch and manual breaks stay respected:</strong> If a rep manually chose <em>Appear away</em> or <em>Do not disturb</em> before locking their PC, unlocking will not flip them back to <em>Available</em>.</li>
+        <li><strong>10-second headset buffer on return:</strong> Unlocking Windows does not mean the headset is already back on. A lightweight 10-second countdown toast gives the rep a moment to settle in (or click <em>Stay Away</em>) before calls resume.</li>
+      </ul>
+    </div>
+
+    <div class="cta-strip">
+      <div>
+        <strong style="font-size: 15px; display: block; margin-bottom: 2px;">Want the Dataverse solution, PCF source, and Intune policies?</strong>
+        <span style="font-size: 13px; color: var(--cp-text-muted);">Import the unmanaged solution into a DEV / Sandbox environment first, test end-to-end, and promote via your ALM pipeline.</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a class="btn btn-primary" href="https://github.com/adekola/d365-cc-screenlock-presence" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">Explore GitHub Repo</a>
+        <a class="btn" href="https://github.com/adekola/d365-cc-screenlock-presence/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">Download DEV Solution (.zip)</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- INTERACTIVE SANDBOX -->
+  <div id="live-sandbox" class="sandbox-divider">
+    <div>
+      <h2 style="margin: 0; font-size: 20px; font-weight: 700;">Try It Yourself Right Now (Interactive Browser Sandbox)</h2>
+      <p style="margin: 4px 0 0; font-size: 13px; color: var(--cp-text-muted);">Open this page in Microsoft Edge or Chrome on Windows, click <strong>Arm Live Win+L Detector</strong>, and press <strong>Win+L</strong> to watch the full lock-and-restore cycle live.</p>
+    </div>
+    <div class="header-actions">
+      <span id="adapterBadge" class="badge badge-accent"><span class="badge-dot"></span><span id="adapterBadgeText">Adapter: Local Simulator</span></span>
+      <span id="detectorBadge" class="badge badge-warning"><span class="badge-dot"></span><span id="detectorBadgeText">IdleDetector: Disarmed</span></span>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Sandbox Modes">
+    <button class="tab-btn active" data-tab="panel-testbench" type="button">1. Interactive Win+L Testbench</button>
+    <button class="tab-btn" data-tab="panel-injector" type="button">2. Quick D365 DevTools Snippet</button>
+    <button class="tab-btn" data-tab="panel-webresource" type="button">3. Standalone JS &amp; Edge Policy Reference</button>
   </nav>
 
   <!-- TAB 1: LIVE TESTBENCH -->
@@ -887,6 +1134,11 @@ HKLM\SOFTWARE\Policies\Microsoft\Edge\SleepingTabsBlockedForUrls
       </div>
     </div>
   </section>
+
+  <footer class="footer-note">
+    <span>Authored by <a href="https://github.com/adekola" target="_blank" rel="noopener noreferrer">Adekola Adebayo</a> · Independent open-source community sample (MIT License), not an official Microsoft product.</span>
+    <span><a href="https://github.com/adekola/d365-cc-screenlock-presence" target="_blank" rel="noopener noreferrer">GitHub Repository &amp; Architecture Docs →</a></span>
+  </footer>
 </div>
 
 <script>
